@@ -30,8 +30,8 @@
   </style>
 </head>
 <body>
-  <h1>Con cariño para ti &lt;3</h1>
-  <p>¡Te quiero Ale!</p>
+  <h1>Con cariño para ti</h1>
+  <p>Te quiero Ale &lt;3</p>
   <canvas id="canvas" width="700" height="700"></canvas>
   <script>
     const canvas = document.getElementById("canvas");
@@ -52,7 +52,7 @@
 
     function animar() {
       if (i < 10000) {
-        for (let step = 0; step < 200 && i < 10000; step++, i++) {
+        for (let step = 0; step < 45 && i < 10000; step++, i++) {
           const a = uniform(0, 2 * Math.PI);
           const sc = uniform(0.5, 15.5);
           const p = heart(a, sc);
@@ -72,7 +72,7 @@
         }
         requestAnimationFrame(animar);
       } else if (j < 3500) {
-        for (let step = 0; step < 150 && j < 3500; step++, j++) {
+        for (let step = 0; step < 35 && j < 3500; step++, j++) {
           const a = uniform(0, 2 * Math.PI);
           const p = heart(a, 16.0);
           const ang = Math.atan2(350 - p.y, p.x - 350) + uniform(-0.35, 0.35);
