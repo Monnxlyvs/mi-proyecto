@@ -1,9 +1,91 @@
 <!DOCTYPE html>
-<html>
-<body style="text-align: center; font-family: sans-serif; margin-top: 50px;">
-  <h1>¡Hola! Mi página ya funciona</h1>
-  <svg width="200" height="200">
-    <circle cx="100" cy="100" r="80" fill="#ff4d6d" />
-  </svg>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corazón</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="700" height="700"></canvas>
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    function uniform(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function heart(a, scale) {
+      const x = 16 * Math.pow(Math.sin(a), 3) * scale;
+      const y = (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * scale;
+      return { x: 350 + x, y: 350 - y };
+    }
+
+    let i = 0;
+    let j = 0;
+
+    function animar() {
+      if (i < 10000) {
+        for (let step = 0; step < 200 && i < 10000; step++, i++) {
+          const a = uniform(0, 2 * Math.PI);
+          const sc = uniform(0.5, 15.5);
+          const p = heart(a, sc);
+          const ang = Math.atan2(350 - p.y, p.x - 350) + uniform(-0.5, 0.5);
+          const length = uniform(4, 14);
+
+          const r = 255;
+          const g = Math.floor(uniform(0.25, 0.55) * 255);
+          const b = Math.floor(uniform(0.65, 0.85) * 255);
+
+          ctx.strokeStyle = `rgb(${r}, ${g}, ${b})`;
+          ctx.lineWidth = uniform(0.5, 1.2);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + length * Math.cos(ang), p.y - length * Math.sin(ang));
+          ctx.stroke();
+        }
+        requestAnimationFrame(animar);
+      } else if (j < 3500) {
+        for (let step = 0; step < 150 && j < 3500; step++, j++) {
+          const a = uniform(0, 2 * Math.PI);
+          const p = heart(a, 16.0);
+          const ang = Math.atan2(350 - p.y, p.x - 350) + uniform(-0.35, 0.35);
+          const length = uniform(10, 32);
+
+          const r = 255;
+          const g = Math.floor(uniform(0.45, 0.75) * 255);
+          const b = Math.floor(uniform(0.75, 0.95) * 255);
+
+          const startX = p.x + uniform(-2, 2);
+          const startY = p.y - uniform(-2, 2);
+
+          ctx.strokeStyle = `rgb(${r}, ${g}, ${b})`;
+          ctx.lineWidth = uniform(0.4, 0.9);
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(startX + length * Math.cos(ang), startY - length * Math.sin(ang));
+          ctx.stroke();
+        }
+        requestAnimationFrame(animar);
+      }
+    }
+
+    animar();
+  </script>
 </body>
 </html>
